@@ -8,8 +8,18 @@ updates:
       default-days: 7
     open-pull-requests-limit: 5
     groups:
+      nestjs:
+        patterns:
+          - "@nestjs/*"
+        update-types:
+          - minor
+          - patch
       development-dependencies:
         dependency-type: development
+    ignore:
+      - dependency-name: "@nestjs/*"
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directory: /

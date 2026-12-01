@@ -40,6 +40,31 @@ describe("Player", () => {
 
     expect(player.snapshot().experience).toBe(210);
   });
+
+  it("aplica o teto ao total diário e o reinicia no dia seguinte", () => {
+    const player = new Player(
+      GitHubUsername.create("octocat"),
+      new ExperiencePolicy()
+    );
+    const metrics = {
+      commits: 100,
+      pullRequests: 0,
+      issues: 0,
+      reviews: 0
+    };
+
+    player.register(
+      new Contribution("day-1-a", new Date("2026-01-01T10:00:00Z"), metrics)
+    );
+    player.register(
+      new Contribution("day-1-b", new Date("2026-01-01T18:00:00Z"), metrics)
+    );
+    player.register(
+      new Contribution("day-2", new Date("2026-01-02T10:00:00Z"), metrics)
+    );
+
+    expect(player.snapshot().experience).toBe(2_000);
+  });
 });
 
 describe("GitHubUsername", () => {
@@ -90,5 +115,17 @@ describe("Contribution", () => {
           reviews: 0
         })
     ).toThrow("commits deve ser um inteiro não negativo.");
+  });
+
+  it("rejeita uma data inválida", () => {
+    expect(
+      () =>
+        new Contribution("event-invalid-date", new Date("invalid"), {
+          commits: 0,
+          pullRequests: 0,
+          issues: 0,
+          reviews: 0
+        })
+    ).toThrow("A contribuição precisa de uma data válida.");
   });
 });

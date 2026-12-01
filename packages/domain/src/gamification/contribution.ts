@@ -17,6 +17,10 @@ export class Contribution {
       throw new DomainError("A contribuição precisa de um identificador.");
     }
 
+    if (Number.isNaN(occurredAt.getTime())) {
+      throw new DomainError("A contribuição precisa de uma data válida.");
+    }
+
     for (const [name, value] of Object.entries(metrics)) {
       if (!Number.isInteger(value) || value < 0) {
         throw new DomainError(`${name} deve ser um inteiro não negativo.`);
