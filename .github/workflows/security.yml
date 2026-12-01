@@ -21,18 +21,25 @@ jobs:
     container:
       image: semgrep/semgrep:1.145.0
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Procurar padrões inseguros
-        run: semgrep scan --config auto --error --metrics=off .
+        run: >-
+          semgrep scan
+          --config p/typescript
+          --config p/nodejs
+          --config p/owasp-top-ten
+          --error
+          --metrics=off
+          .
 
   trivy:
     name: SCA e segredos com Trivy
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Analisar dependências, configuração e segredos
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -46,7 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Procurar credenciais verificadas
