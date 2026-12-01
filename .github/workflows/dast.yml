@@ -44,6 +44,7 @@ jobs:
         with:
           target: http://127.0.0.1:3000
           rules_file_name: .zap/rules.tsv
+          artifact_name: zap_web_scan
           fail_action: true
           allow_issue_writing: false
 
@@ -52,5 +53,6 @@ jobs:
         with:
           target: http://127.0.0.1:3001/docs-json
           format: openapi
+          artifact_name: zap_api_scan
           fail_action: true
           allow_issue_writing: false
