@@ -60,6 +60,8 @@ npm run audit:security
 
 Nunca envie `.env` ao Git. Use `.env.example` como referência. Vulnerabilidades
 podem ser comunicadas de forma privada seguindo [`SECURITY.md`](SECURITY.md).
+Os testes automatizados estão descritos em
+[`docs/security-testing.md`](docs/security-testing.md).
 
 ## Roadmap
 
