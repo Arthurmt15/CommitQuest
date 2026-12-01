@@ -11,6 +11,7 @@ export interface PlayerSnapshot {
 
 export class Player {
   private readonly contributionIds = new Set<string>();
+  private readonly dailyExperience = new Map<string, number>();
   private experience = 0;
 
   public constructor(
@@ -24,7 +25,15 @@ export class Player {
       return;
     }
 
-    this.experience += this.experiencePolicy.calculate(contribution);
+    const day = contribution.occurredAt.toISOString().slice(0, 10);
+    const awardedToday = this.dailyExperience.get(day) ?? 0;
+    const awardedExperience = this.experiencePolicy.calculate(
+      contribution,
+      awardedToday
+    );
+
+    this.experience += awardedExperience;
+    this.dailyExperience.set(day, awardedToday + awardedExperience);
     this.contributionIds.add(contribution.id);
   }
 
