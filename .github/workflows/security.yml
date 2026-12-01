@@ -21,7 +21,7 @@ jobs:
     container:
       image: semgrep/semgrep:1.145.0
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Procurar padrões inseguros
         run: >-
           semgrep scan
@@ -37,9 +37,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Analisar dependências, configuração e segredos
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -53,11 +53,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
       - name: Procurar credenciais verificadas
-        uses: trufflesecurity/trufflehog@main
+        uses: trufflesecurity/trufflehog@2a1648e2d96364db6120a2d4728175bfe5135089 # main
         with:
           path: ./
           extra_args: --only-verified
