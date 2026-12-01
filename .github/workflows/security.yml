@@ -57,7 +57,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Procurar credenciais verificadas
-        uses: trufflesecurity/trufflehog@2a1648e2d96364db6120a2d4728175bfe5135089 # main
+        uses: trufflesecurity/trufflehog@20054d635a2dfe287b48251ffd20541c1fc79433 # main
         with:
           path: ./
           extra_args: --only-verified
