@@ -1,0 +1,23 @@
+{
+  "name": "commitquest",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:domain": "npm run build --workspace @commitquest/domain",
+    "build": "npm run build:domain && npm run build --workspace @commitquest/api && npm run build --workspace @commitquest/web",
+    "dev:api": "npm run dev --workspace @commitquest/api",
+    "dev:web": "npm run dev --workspace @commitquest/web",
+    "pretest": "npm run build:domain",
+    "test": "npm run test --workspaces --if-present",
+    "pretypecheck": "npm run build:domain",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "audit:security": "node scripts/security-audit.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
