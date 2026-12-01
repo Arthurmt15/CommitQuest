@@ -21,7 +21,7 @@ jobs:
     container:
       image: semgrep/semgrep:1.145.0
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Procurar padrões inseguros
         run: semgrep scan --config auto --error --metrics=off .
 
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Analisar dependências, configuração e segredos
         uses: aquasecurity/trivy-action@0.33.1
         with:
@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Procurar credenciais verificadas
