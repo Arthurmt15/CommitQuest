@@ -1,0 +1,55 @@
+name: Segurança dinâmica
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 5 * * 1"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  zap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar e compilar
+        run: |
+          npm ci
+          npm run build
+
+      - name: Iniciar aplicações
+        run: |
+          nohup npm run start --workspace @commitquest/api > api.log 2>&1 &
+          nohup npm run start --workspace @commitquest/web > web.log 2>&1 &
+          for attempt in {1..30}; do
+            curl --fail http://127.0.0.1:3001/health &&
+            curl --fail http://127.0.0.1:3000 &&
+            exit 0
+            sleep 2
+          done
+          cat api.log web.log
+          exit 1
+
+      - name: ZAP na interface
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: http://127.0.0.1:3000
+          fail_action: true
+          allow_issue_writing: false
+
+      - name: ZAP no contrato da API
+        uses: zaproxy/action-api-scan@v0.10.0
+        with:
+          target: http://127.0.0.1:3001/docs-json
+          format: openapi
+          fail_action: true
+          allow_issue_writing: false
